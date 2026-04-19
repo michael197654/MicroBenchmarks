@@ -1,0 +1,76 @@
+#!/bin/bash
+
+cd ~/Schreibtisch/MicroBenchmarks/cmake-build-release
+
+echo "Starting simple test..."
+echo ""
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 1 > ThreadsTests/Threads1.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 1 -m > ThreadsTests/Threads1+M.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 2 > ThreadsTests/Threads2.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 2 -m > ThreadsTests/Threads2+M.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 4 > ThreadsTests/Threads4.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 4 -m > ThreadsTests/Threads4+M.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 6 > ThreadsTests/Threads6.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 6 -m > ThreadsTests/Threads6+M.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 8 > ThreadsTests/Threads8.txt
+echo ""
+sleep 5
+
+sync
+sudo sh -c "echo 3 > /proc/sys/vm/drop_caches" 2>/dev/null
+sleep 10
+systemd-run --user --wait -p MemorySwapMax=2G -p MemoryMax=512M --pty ./MicroBenchmarks -t 8 -m > ThreadsTests/Threads8+M.txt
+echo ""
+sleep 5
